@@ -1,0 +1,1 @@
+Aqui hablaremos del contexto del proyecto y de igual forma daremos una justificacion sobre el porque de los componentes, junto con el porque de la simulacion 
