@@ -77,7 +77,6 @@ sabana-centro/cajica/alerta
 
 **[IMAGEN: diagrama del ecosistema IoT — los 5 bloques (Dispositivos, Gateway, Internet/Broker MQTT, Plataforma IoT, Usuario final) con las etiquetas WiFi, Internet/MQTT y HTTP en cada enlace]**
 
-Código Mermaid usado para generarlo (por si tu wiki soporta renderizado nativo):
 
 ```mermaid
 flowchart LR
