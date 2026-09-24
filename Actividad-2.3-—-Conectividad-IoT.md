@@ -1,1 +1,197 @@
-Índice
+# Actividad 2.3 — Conectividad IoT
+
+
+## Índice
+- Descripción del diseño
+- Proceso de validación en Cisco Packet Tracer
+- Retos enfrentados y cómo se resolvieron
+- Referencias de apoyo
+- Notas sobre el uso de herramientas de IA
+
+
+
+## Descripción del diseño
+
+### Contexto y relación con el reto
+
+El Challenge original abordó el monitoreo de disponibilidad y escasez de agua en un único punto crítico de Sabana Centro, usando un solo dispositivo ESP32 con sensores de nivel (HC-SR04), condiciones ambientales (BME280) y luz (LDR), operando en una WLAN local sin conexión a Internet.
+
+Esta actividad extiende ese diseño de un dispositivo aislado a un **sistema distribuido**: una **red inalámbrica de sensores (WSN)** con 3 nodos ESP32 ubicados en distintos puntos críticos de la región:
+
+- Nodo Chía — tanque de almacenamiento de agua potable.
+- Nodo Zipaquirá — embalse de captación.
+- Nodo Cajicá — punto de distribución/monitoreo intermedio.
+
+Cada nodo conserva los mismos sensores del Challenge (HC-SR04, BME280, LDR), pero ahora publica sus lecturas hacia una plataforma centralizada en la nube, permitiendo comparar el estado del recurso hídrico en toda la región en tiempo casi real.
+
+### Tipo de red
+
+| Tramo | Tipo de red | Justificación |
+|---|---|---|
+| Nodo ESP32 → Gateway | WLAN (WiFi) | Cobertura suficiente porque nodo y gateway están en el mismo municipio; el ESP32 ya trae WiFi integrado; ya validado en el Challenge |
+| Gateway → Plataforma en la nube | Internet (MQTT sobre TCP/IP) | Se requiere alcance global para centralizar datos de los 3 puntos de monitoreo |
+
+**Por qué no se usó LPWAN (LoRa/NB-IoT):** los nodos están dentro de cobertura WiFi razonable, el volumen de datos es bajo, y el alcance de largo rango que ofrece LPWAN no se justifica frente a la complejidad y el costo adicional que introduciría.
+
+### Ecosistema completo
+
+1. **Dispositivos** — nodos ESP32 (MCU-PT) con sensores de nivel, temperatura, humedad y luz.
+2. **Gateway** — router WiFi (WRT300N) que recibe las señales de los nodos y los conecta a la red interna.
+3. **Plataforma IoT** — servidor en la nube que centraliza los datos.
+4. **Conectividad a Internet** — enlace entre gateway y plataforma vía MQTT.
+5. **Usuario final** — dashboard accedido vía HTTP.
+
+**[IMAGEN: captura de la topología completa en Packet Tracer — vista Logical, con los 3 nodos, el gateway, el switch, el servidor y el PC ya todos conectados y con enlaces en verde]**
+
+### Protocolo MQTT
+
+Arquitectura pub/sub definida:
+
+- **Publicadores:** cada nodo ESP32 publica sus lecturas.
+- **Broker:** recibe y redistribuye los mensajes (servicio IoT integrado en Packet Tracer para la simulación).
+- **Suscriptores:** la plataforma IoT en la nube y el dashboard.
+
+Tópicos definidos:
+
+```
+sabana-centro/chia/nivel
+sabana-centro/chia/temperatura
+sabana-centro/chia/humedad
+sabana-centro/chia/luz
+sabana-centro/chia/alerta
+
+sabana-centro/zipaquira/nivel
+sabana-centro/zipaquira/temperatura
+sabana-centro/zipaquira/humedad
+sabana-centro/zipaquira/luz
+sabana-centro/zipaquira/alerta
+
+sabana-centro/cajica/nivel
+sabana-centro/cajica/temperatura
+sabana-centro/cajica/humedad
+sabana-centro/cajica/luz
+sabana-centro/cajica/alerta
+```
+
+### Diagrama del ecosistema
+
+**[IMAGEN: diagrama del ecosistema IoT — los 5 bloques (Dispositivos, Gateway, Internet/Broker MQTT, Plataforma IoT, Usuario final) con las etiquetas WiFi, Internet/MQTT y HTTP en cada enlace]**
+
+Código Mermaid usado para generarlo (por si tu wiki soporta renderizado nativo):
+
+```mermaid
+flowchart LR
+    subgraph Dispositivos["Dispositivos"]
+        N1[Nodo ESP32<br/>Chía]
+        N2[Nodo ESP32<br/>Zipaquirá]
+        N3[Nodo ESP32<br/>Cajicá]
+    end
+    GW[Gateway<br/>Raspberry Pi / Router]
+    subgraph Internet["Internet"]
+        MQTT[Broker MQTT]
+    end
+    PLAT[Plataforma IoT<br/>Servidor en la nube]
+    USR[Usuario final<br/>Dashboard HTTP]
+
+    N1 -- WiFi --> GW
+    N2 -- WiFi --> GW
+    N3 -- WiFi --> GW
+    GW -- Internet/MQTT --> MQTT
+    MQTT --> PLAT
+    PLAT -- HTTP --> USR
+```
+
+---
+
+## Proceso de validación en Cisco Packet Tracer
+
+### Topología implementada
+
+**[IMAGEN: captura del lienzo completo con todos los dispositivos nombrados y cableados]**
+
+Dispositivos usados:
+
+| Dispositivo en Packet Tracer | Nombre asignado | Rol |
+|---|---|---|
+| MCU-PT (x3) | `Nodo_Chia`, `Nodo_Zipaquira`, `Nodo_Cajica` | Nodos / publicadores MQTT |
+| WRT300N (Home Gateway) | `Gateway_Sabana` | Gateway WiFi |
+| Switch-PT | `SwitchSabana` | Interconexión de red cableada |
+| Server-PT | `Plataforma_IoT` | Plataforma IoT / broker MQTT |
+| PC-PT | `Dashboard_Usuario` | Usuario final |
+
+**Nota de diseño importante:** inicialmente se conectó el Gateway directo al Servidor y el PC directo al Servidor, pero un Server-PT no reenvía tráfico entre sus propios puertos (no actúa como switch/router). Fue necesario **agregar un Switch-PT** entre los tres (Gateway, Servidor, PC) para que pudieran comunicarse entre sí.
+
+Direccionamiento IP usado (subred `192.168.1.0/24`, máscara `255.255.255.0` en todos):
+
+| Dispositivo | IP |
+|---|---|
+| `Nodo_Chia` | `192.168.1.10` |
+| `Nodo_Zipaquira` | `192.168.1.11` |
+| `Nodo_Cajica` | `192.168.1.12` |
+| `Gateway_Sabana` | `192.168.1.1` |
+| `Plataforma_IoT` | `192.168.1.100` |
+| `Dashboard_Usuario` | `192.168.1.101` |
+
+### Validación de conectividad de red
+
+**[IMAGEN: Command Prompt del `Dashboard_Usuario` mostrando el ping exitoso a `192.168.1.100`, 0% loss]**
+
+Se verificó mediante **ping** desde `Dashboard_Usuario` hacia `Plataforma_IoT` (`192.168.1.100`), confirmando 4/4 paquetes recibidos sin pérdida — validando que el tramo PC → Switch → Servidor funciona correctamente.
+
+**[IMAGEN: ping exitoso hacia `192.168.1.1` (Gateway) y hacia los nodos `192.168.1.10`, `.11`, `.12`]**
+
+### Validación de MQTT (Broker, Publicador y Suscriptor reales)
+
+**[IMAGEN: servicio IoT activado en `Plataforma_IoT` — Services → IoT → On]**
+**[IMAGEN: configuración MQTT en uno de los nodos — Config → IoT/MQTT, IP del broker y tópico]**
+**[IMAGEN: ícono de check verde bajo cada nodo confirmando registro exitoso en el broker]**
+
+- Se activó el **broker MQTT** en `Plataforma_IoT` desde Services → IoT.
+- Cada nodo se configuró como publicador apuntando a `192.168.1.100`, con su tópico correspondiente (ej. `sabana-centro/chia/nivel`).
+- Se verificó el registro exitoso mediante el ícono de check verde bajo cada nodo.
+
+### Simulación funcionando
+
+**[IMAGEN: modo Simulation mostrando los paquetes viajando Nodo → Gateway → Switch → Servidor]**
+
+---
+
+## Retos enfrentados y cómo se resolvieron
+
+**1. MCU-PT no aparecía en la categoría esperada**
+Estaba en "Components", no en Routers/End Devices. Se resolvió usando el buscador de dispositivos ("Search for device" → `MCU`).
+
+**2. Los nodos no conectaban al Gateway por cable**
+El MCU-PT venía sin el módulo WiFi instalado (solo tenía el adaptador de corriente). Se insertó el módulo **PT-IOT-NM-1W** en el slot "Module" de cada nodo.
+
+**3. El enlace WiFi no se creaba con la herramienta de cable**
+En Packet Tracer, los enlaces inalámbricos se forman automáticamente por SSID compartido, no arrastrando un cable. Se configuró el mismo SSID (`Default`) en gateway y nodos, con autenticación deshabilitada.
+
+**4. Error "No available ports" al conectar el PC con el Servidor**
+El Server-PT no tenía módulo de red instalado. Se insertó el módulo **PT-HOST-NM-1CFE** en su chasis.
+
+**5. Error al guardar la IP del Gateway ("IP Address is not allowed for use on a port")**
+El DHCP Server tenía un rango de la subred vieja, y el Internet Setup seguía en "Static IP" con ceros. Se puso DHCP Server en **Disabled** y el Internet Connection Type en **DHCP**, resolviendo el conflicto.
+
+**6. El PC no alcanzaba al Gateway ni a los nodos (solo al Servidor)**
+Gateway y PC estaban conectados cada uno directo al Servidor, que no reenvía tráfico entre sus puertos. Se agregó un **Switch-PT** para interconectar los tres dispositivos correctamente.
+
+**7. El cable del Gateway quedó en el puerto Internet (WAN) en vez de LAN**
+Confirmado porque la IP de "Internet" aparecía en `0.0.0.0` en el estatus del router. Se recableó manualmente con Copper Straight-Through, eligiendo explícitamente un puerto LAN (Ethernet1-4).
+
+**8. Link caído entre Gateway y Switch pese a estar en el puerto correcto**
+Se descartó problema de negociación forzando Speed/Duplex y con power cycle de ambos equipos. [Completar con la causa final una vez resuelto: puerto alternativo / switch alternativo / lo que finalmente funcionó.]
+
+---
+
+## Referencias de apoyo
+
+- MQTT.org — especificación oficial del protocolo MQTT, arquitectura pub/sub, niveles de QoS.
+- Documentación oficial de Cisco Packet Tracer sobre dispositivos IoT, módulos MCU-PT y configuración de broker integrado.
+- [Fuente(s) adicionales sobre WSN que hayan consultado.]
+
+---
+
+## Notas sobre el uso de herramientas de IA
+
+Se usó Claude (Anthropic) como apoyo para estructurar el diseño de la red, redactar la justificación técnica de las decisiones, generar el diagrama del ecosistema, y guiar paso a paso la configuración y troubleshooting en Cisco Packet Tracer. La configuración real del proyecto en el simulador, la identificación y resolución de cada error encontrado, y las capturas de evidencia fueron realizadas directamente por el equipo.
