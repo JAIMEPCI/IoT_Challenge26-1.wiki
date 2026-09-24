@@ -133,7 +133,7 @@ Direccionamiento IP usado (subred `192.168.1.0/24`, máscara `255.255.255.0` en 
 
 ### Validación de conectividad de red
 
-**[IMAGEN: Command Prompt del `Dashboard_Usuario` mostrando el ping exitoso a `192.168.1.100`, 0% loss]**
+**<img width="482" height="187" alt="image" src="https://github.com/user-attachments/assets/bb9a2553-37fb-4c7c-b7f7-b0ec72f9c71b" />]**
 
 Se verificó mediante **ping** desde `Dashboard_Usuario` hacia `Plataforma_IoT` (`192.168.1.100`), confirmando 4/4 paquetes recibidos sin pérdida — validando que el tramo PC → Switch → Servidor funciona correctamente.
 
