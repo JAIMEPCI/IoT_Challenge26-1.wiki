@@ -137,7 +137,9 @@ Direccionamiento IP usado (subred `192.168.1.0/24`, máscara `255.255.255.0` en 
 
 Se verificó mediante **ping** desde `Dashboard_Usuario` hacia `Plataforma_IoT` (`192.168.1.100`), confirmando 4/4 paquetes recibidos sin pérdida — validando que el tramo PC → Switch → Servidor funciona correctamente.
 
-**[IMAGEN: ping exitoso hacia `192.168.1.1` (Gateway) y hacia los nodos `192.168.1.10`, `.11`, `.12`]**
+**<img width="487" height="635" alt="image" src="https://github.com/user-attachments/assets/f6ec3cff-082b-4360-9279-6c79f705be0e" />**
+**<img width="492" height="216" alt="image" src="https://github.com/user-attachments/assets/49aa6503-0b03-4e93-a06c-23853d301ae6" />**
+
 
 ### Validación de MQTT (Broker, Publicador y Suscriptor reales)
 
