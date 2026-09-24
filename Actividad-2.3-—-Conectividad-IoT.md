@@ -187,10 +187,9 @@ Se descartó problema de negociación forzando Speed/Duplex y con power cycle de
 
 - MQTT.org — especificación oficial del protocolo MQTT, arquitectura pub/sub, niveles de QoS.
 - Documentación oficial de Cisco Packet Tracer sobre dispositivos IoT, módulos MCU-PT y configuración de broker integrado.
-- [Fuente(s) adicionales sobre WSN que hayan consultado.]
 
 ---
 
 ## Notas sobre el uso de herramientas de IA
 
-Se usó Claude (Anthropic) como apoyo para estructurar el diseño de la red, redactar la justificación técnica de las decisiones, generar el diagrama del ecosistema, y guiar paso a paso la configuración y troubleshooting en Cisco Packet Tracer. La configuración real del proyecto en el simulador, la identificación y resolución de cada error encontrado, y las capturas de evidencia fueron realizadas directamente por el equipo.
+Se usó Claude (Anthropic) como apoyo para estructurar el diseño de la red, generar el diagrama del ecosistema, y guiar paso a paso la configuración y troubleshooting en Cisco Packet Tracer. La configuración real del proyecto en el simulador, la identificación y resolución de cada error encontrado, y las capturas de evidencia fueron realizadas directamente por el equipo.
