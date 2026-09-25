@@ -77,7 +77,8 @@ sabana-centro/cajica/alerta
 
 **[IMAGEN: diagrama del ecosistema IoT — los 5 bloques (Dispositivos, Gateway, Internet/Broker MQTT, Plataforma IoT, Usuario final) con las etiquetas WiFi, Internet/MQTT y HTTP en cada enlace]**
 
-**`graph LR
+```mermaid
+graph LR
     subgraph Dispositivos
         esp1["Nodo ESP32<br>Chía"]
         esp2["Nodo ESP32<br>Zipaquirá"]
@@ -98,7 +99,7 @@ sabana-centro/cajica/alerta
     esp3 -- "WiFi" --> gateway
     gateway -- "Internet/MQTT" --> broker
     broker --> platform
-    platform -- "HTTP" --> user`
+    platform -- "HTTP" --> user
 
 ```
 
