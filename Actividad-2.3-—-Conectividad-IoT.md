@@ -71,7 +71,7 @@ sabana-centro/cajica/alerta
 ```
 
 ### Diagrama del ecosistema
-
+![Diagrama del ecosistema](https://github.com/JAIMEPCI/IoT_Challenge26-1/blob/main/ecosistema_iot.svg)
 
 ```mermaid
 graph LR
