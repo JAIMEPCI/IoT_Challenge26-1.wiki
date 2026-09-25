@@ -121,6 +121,7 @@ Dispositivos usados:
 | Server-PT | `Plataforma_IoT` | Plataforma IoT / broker MQTT |
 | PC-PT | `Dashboard_Usuario` | Usuario final |
 | SBC-PT | `MQTT_Broker` | Broker |
+| CLOUD-PT | `Internet` | Conexion a internet |
 
 **Nota de diseño importante:** inicialmente se conectó el Gateway directo al Servidor y el PC directo al Servidor, pero un Server-PT no reenvía tráfico entre sus propios puertos (no actúa como switch/router). Fue necesario **agregar un Switch-PT** entre los tres (Gateway, Servidor, PC) para que pudieran comunicarse entre sí igualmente fue parecido el sistema utilizado para el MQTT.
 
