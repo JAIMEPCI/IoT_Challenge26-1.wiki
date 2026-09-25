@@ -77,7 +77,28 @@ sabana-centro/cajica/alerta
 
 **[IMAGEN: diagrama del ecosistema IoT — los 5 bloques (Dispositivos, Gateway, Internet/Broker MQTT, Plataforma IoT, Usuario final) con las etiquetas WiFi, Internet/MQTT y HTTP en cada enlace]**
 
-**<img width="1151" height="411" alt="image" src="https://github.com/user-attachments/assets/471a9169-680d-4248-998e-82300f488c9e" />**
+**`graph LR
+    subgraph Dispositivos
+        esp1["Nodo ESP32<br>Chía"]
+        esp2["Nodo ESP32<br>Zipaquirá"]
+        esp3["Nodo ESP32<br>Cajicá"]
+    end
+
+    gateway["Gateway<br>Raspberry Pi /<br>Router"]
+
+    subgraph Internet
+        broker["Broker MQTT"]
+    end
+
+    platform["Plataforma IoT<br>Servidor en la<br>nube"]
+    user["Usuario final<br>Dashboard HTTP"]
+
+    esp1 -- "WiFi" --> gateway
+    esp2 -- "WiFi" --> gateway
+    esp3 -- "WiFi" --> gateway
+    gateway -- "Internet/MQTT" --> broker
+    broker --> platform
+    platform -- "HTTP" --> user`
 
 ```
 
