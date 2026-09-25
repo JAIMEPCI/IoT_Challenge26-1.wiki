@@ -41,8 +41,6 @@ Cada nodo conserva los mismos sensores del Challenge (HC-SR04, BME280, LDR), per
 4. **Conectividad a Internet** — enlace entre gateway y plataforma vía MQTT.
 5. **Usuario final** — dashboard accedido vía HTTP.
 
-**<img width="1517" height="691" alt="image" src="https://github.com/user-attachments/assets/a842b1c3-f395-4b06-9002-41020b662007" />**
-
 ### Protocolo MQTT
 
 Arquitectura pub/sub definida:
