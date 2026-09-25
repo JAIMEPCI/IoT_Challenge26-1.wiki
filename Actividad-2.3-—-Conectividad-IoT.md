@@ -194,7 +194,7 @@ Gateway y PC estaban conectados cada uno directo al Servidor, que no reenvía tr
 Confirmado porque la IP de "Internet" aparecía en `0.0.0.0` en el estatus del router. Se recableó manualmente con Copper Straight-Through, eligiendo explícitamente un puerto LAN (Ethernet1-4).
 
 **8. Link caído entre Gateway y Switch pese a estar en el puerto correcto**
-Se descartó problema de negociación forzando Speed/Duplex y con power cycle de ambos equipos. [Completar con la causa final una vez resuelto: puerto alternativo / switch alternativo / lo que finalmente funcionó.]
+Se descartó problema de negociación forzando Speed/Duplex y con power cycle de ambos equipos. "[puerto alternativo / switch alternativo / lo que finalmente funcionó: puerto troncal alternativo en el SwitchSabana]"
 
 ---
 
