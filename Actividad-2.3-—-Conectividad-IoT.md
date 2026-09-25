@@ -167,7 +167,10 @@ Se verificó mediante **ping** desde `Dashboard_Usuario` hacia `Plataforma_IoT` 
 
 ### Simulación funcionando
 
-**[IMAGEN: modo Simulation mostrando los paquetes viajando Nodo → Gateway → Switch → Servidor]**
+**[<img width="993" height="477" alt="image" src="https://github.com/user-attachments/assets/4ddb8654-13ca-432a-b703-bb3dd5c4adbd" />]**
+**[<img width="692" height="360" alt="image" src="https://github.com/user-attachments/assets/6ffa0d65-6ee6-404a-ab83-fbdca31913f3" />]**
+**[<img width="691" height="287" alt="image" src="https://github.com/user-attachments/assets/a707f4c6-b755-421b-80fc-aadc16111e0f" />]**
+**[<img width="667" height="216" alt="image" src="https://github.com/user-attachments/assets/8a8253db-bb4a-4940-8ec4-0e97a244ee66" />]**
 
 ---
 
