@@ -1,4 +1,3 @@
-# Actividad 2.3 — Conectividad IoT
 
 
 ## Índice
