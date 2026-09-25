@@ -41,7 +41,7 @@ Cada nodo conserva los mismos sensores del Challenge (HC-SR04, BME280, LDR), per
 4. **Conectividad a Internet** — enlace entre gateway y plataforma vía MQTT.
 5. **Usuario final** — dashboard accedido vía HTTP.
 
-**[IMAGEN: captura de la topología completa en Packet Tracer — vista Logical, con los 3 nodos, el gateway, el switch, el servidor y el PC ya todos conectados y con enlaces en verde]**
+**<img width="1517" height="691" alt="image" src="https://github.com/user-attachments/assets/a842b1c3-f395-4b06-9002-41020b662007" />**
 
 ### Protocolo MQTT
 
@@ -109,7 +109,7 @@ graph LR
 
 ### Topología implementada
 
-**[IMAGEN: captura del lienzo completo con todos los dispositivos nombrados y cableados]**
+**<img width="1036" height="517" alt="image" src="https://github.com/user-attachments/assets/f69498f7-c016-4043-8670-248c562da059" />**
 
 Dispositivos usados:
 
@@ -125,6 +125,14 @@ Dispositivos usados:
 | DSLMODEM_PT | `CONEXIONEXITOSA` | PERMTIR CLOUD |
 
 **Nota de diseño importante:** inicialmente se conectó el Gateway directo al Servidor y el PC directo al Servidor, pero un Server-PT no reenvía tráfico entre sus propios puertos (no actúa como switch/router). Fue necesario **agregar un Switch-PT** entre los tres (Gateway, Servidor, PC) para que pudieran comunicarse entre sí igualmente fue parecido el sistema utilizado para el MQTT.
+
+La topología necesitaba representar que la Plataforma_IoT vive "en la nube" (fuera de la red local de los nodos), así que se agregó un Cloud-PT (Internet) entre el SwitchSabana y el Server-PT para simular ese salto hacia una red externa.
+
+Sin embargo, el Cloud-PT de Packet Tracer no funciona como un switch simple: sus puertos "flexibles" (Ethernet, Coaxial, los puertos Modem) están diseñados para emular tecnologías reales de acceso a internet — DSL, cable módem, etc. — y no aceptan un cable de red común conectado directo a los puertos tipo Modem (esos puertos esperan literalmente una línea telefónica, igual que un módem DSL real). Al intentar conectar el SwitchSabana directo a esos puertos, el tráfico se perdía porque la nube no tenía forma de "traducir" una señal Ethernet plana en algo que sus tablas internas de enrutamiento (Cable/DSL) pudieran reenviar hacia el puerto FastEthernet conectado al servidor.
+
+La solución fue agregar un DSL-Modem-PT entre el SwitchSabana y el Cloud0, replicando cómo funciona una conexión a internet residencial real: el switch se conecta al módem por un cable de red normal, y el módem se conecta a la nube por una línea (representando el enlace del proveedor de internet). Con este dispositivo en medio, el Cloud0 pudo aplicar correctamente su mapeo interno (Modem4 ↔ FastEthernet9) y entregar el tráfico hasta el Server-PT.
+
+En otras palabras: el Switch-PT resolvió el problema de que el Server-PT no reenvía tráfico entre sus propios puertos (capa de red local), y el DSL-Modem-PT resolvió el problema equivalente pero para el salto hacia "internet": el Cloud-PT no bridgea tráfico Ethernet plano por sí solo, necesita un dispositivo de acceso real (módem) en el extremo que se conecta.
 
 Direccionamiento IP usado (subred `192.168.1.0/24`, máscara `255.255.255.0` en todos):
 
@@ -149,9 +157,9 @@ Se verificó mediante **ping** desde `Dashboard_Usuario` hacia `Plataforma_IoT` 
 
 ### Validación de MQTT (Broker, Publicador y Suscriptor reales)
 
-**[IMAGEN: servicio IoT activado en `Plataforma_IoT` — Services → IoT → On]**
-**[IMAGEN: configuración MQTT en uno de los nodos — Config → IoT/MQTT, IP del broker y tópico]**
-**[IMAGEN: ícono de check verde bajo cada nodo confirmando registro exitoso en el broker]**
+**<img width="870" height="880" alt="image" src="https://github.com/user-attachments/assets/18f3a2b2-8fea-4256-ad8f-42340eb42f30" />**
+**<img width="867" height="883" alt="image" src="https://github.com/user-attachments/assets/68fc4e3b-dbcb-4681-b95e-38f798b46c9c" />**
+**<img width="602" height="227" alt="image" src="https://github.com/user-attachments/assets/eaccc5d4-268d-4c80-a68b-9c36e2e14d52" />**
 
 - Se activó el **broker MQTT** en `Plataforma_IoT` desde Services → IoT.
 - Cada nodo se configuró como publicador apuntando a `192.168.1.100`, con su tópico correspondiente (ej. `sabana-centro/chia/nivel`).
